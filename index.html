@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My To-Do List</title>
+
+  <!-- CSS faylının qoşulması -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Font Awesome İkonları -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>My To-Do List</h1>
+    <div class="divider"><span>&#9830;</span></div>
+
+    <!-- Input və Əlavə Et Düyməsi -->
+    <div class="input-group">
+      <input type="text" id="taskInput" placeholder="Enter a task...">
+      <button id="addTaskBtn">Add Task</button>
+    </div>
+
+    <!-- Filtr Düymələri -->
+    <div class="filter-group">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+      <button class="filter-btn" data-filter="pending">Pending</button>
+    </div>
+
+    <div class="history-label">History</div>
+
+    <!-- Tapşırıqlar Siyahısı -->
+    <ul id="taskList" class="task-list"></ul>
+
+    <!-- Footer -->
+    <div class="footer">
+      <span id="taskCounter">0 tasks remaining</span>
+      <button id="clearAllBtn" class="clear-btn">Clear All</button>
+    </div>
+  </div>
+
+  <!-- JavaScript faylının qoşulması -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

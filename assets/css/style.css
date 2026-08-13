@@ -1,0 +1,294 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Canlı hərəkət edən gradient arxa fon */
+body {
+  background: linear-gradient(-45deg, #1e1b18, #2b2625, #3d2b24, #1a232a);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Əsas Konteyner kartı */
+.container {
+  background: rgba(58, 50, 48, 0.85);
+  backdrop-filter: blur(10px);
+  width: 100%;
+  max-width: 450px;
+  padding: 30px 25px;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 15px rgba(200, 109, 75, 0.2);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transform: translateY(0);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.container:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 20px rgba(200, 109, 75, 0.3);
+}
+
+h1 {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: linear-gradient(135deg, #ffffff, #e0a38b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.divider {
+  text-align: center;
+  color: #d97757;
+  margin: 8px 0 25px 0;
+  font-size: 12px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+
+/* Input Sahəsi */
+.input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.input-group input {
+  flex: 1;
+  padding: 12px 15px;
+  background-color: rgba(43, 38, 37, 0.9);
+  border: 1px solid #5a4f4c;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+  border-color: #d97757;
+  box-shadow: 0 0 10px rgba(217, 119, 87, 0.4);
+}
+
+/* Düymələr üçün ümumi effektlər */
+button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  cursor: pointer;
+}
+
+.input-group button, .clear-btn {
+  background: linear-gradient(135deg, #d97757, #b85435);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(217, 119, 87, 0.3);
+}
+
+.input-group button:hover, .clear-btn:hover {
+  background: linear-gradient(135deg, #e68565, #c86141);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(217, 119, 87, 0.5);
+}
+
+.input-group button:active, .clear-btn:active {
+  transform: translateY(1px);
+}
+
+/* Filtr Düymələri */
+.filter-group {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filter-btn {
+  background: rgba(217, 119, 87, 0.15);
+  color: #e2d2cd;
+  border: 1px solid rgba(217, 119, 87, 0.3);
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.filter-btn:hover {
+  background: rgba(217, 119, 87, 0.35);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #d97757, #b85435);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(217, 119, 87, 0.4);
+  font-weight: bold;
+}
+
+.history-label {
+  font-size: 14px;
+  color: #bfaea8;
+  margin-bottom: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Tapşırıq Siyahısı və Animasiyaları */
+.task-list {
+  list-style: none;
+  max-height: 250px;
+  overflow-y: auto;
+  margin-bottom: 20px;
+  padding-right: 4px;
+}
+
+/* Scrollbar dizaynı */
+.task-list::-webkit-scrollbar {
+  width: 6px;
+}
+.task-list::-webkit-scrollbar-thumb {
+  background: #5a4f4c;
+  border-radius: 4px;
+}
+
+.task-item {
+  background-color: rgba(43, 38, 37, 0.85);
+  padding: 12px 15px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  border-left: 4px solid #d97757;
+  animation: slideIn 0.35s ease forwards;
+  transition: all 0.3s ease;
+}
+
+.task-item:hover {
+  background-color: rgba(53, 46, 45, 1);
+  transform: translateX(4px);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Silinmə animasiyası */
+.task-item.fall {
+  animation: slideOut 0.35s ease forwards;
+}
+
+@keyframes slideOut {
+  to {
+    opacity: 0;
+    transform: translateX(30px) scale(0.9);
+  }
+}
+
+.task-item.completed {
+  border-left-color: #4caf50;
+  opacity: 0.7;
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: #8c807c;
+}
+
+.task-text {
+  word-break: break-all;
+  font-size: 15px;
+  transition: color 0.3s ease;
+}
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.task-actions button {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #5a4f4c;
+  color: #ccc;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+.task-actions button.check-btn:hover {
+  background-color: #4caf50;
+  border-color: #4caf50;
+  color: white;
+  transform: scale(1.1);
+}
+
+.task-actions button.delete-btn:hover {
+  background-color: #f44336;
+  border-color: #f44336;
+  color: white;
+  transform: scale(1.1);
+}
+
+/* Footer Sahəsi */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  color: #bfaea8;
+}
+
+/* Düymə Klik Ripple Effekti */
+.ripple {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple-effect 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes ripple-effect {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
